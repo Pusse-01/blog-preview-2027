@@ -1524,5 +1524,15 @@ ninja.data = [{
 
 
   
+<script>
+(function () {
+  function fit(f) { try { f.style.height = (f.contentDocument.body.scrollHeight + 4) + 'px'; } catch (e) {} }
+  var frames = document.querySelectorAll('iframe.wg');
+  frames.forEach(function (f) { f.addEventListener('load', function () { fit(f); }); fit(f); });
+  var t; function all() { frames.forEach(fit); }
+  window.addEventListener('resize', function () { all(); clearTimeout(t); t = setTimeout(all, 400); });
+  window.addEventListener('load', function () { all(); setTimeout(all, 1000); });
+})();
+</script>
 </body>
 </html>
