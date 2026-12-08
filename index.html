@@ -620,7 +620,7 @@ Figure 1. One walk on a layout that neither model saw in training. Left: the wor
   </tbody>
 </table>
 
-<p>We compared predictions when an agent moved towards a wall with predictions when there was no wall, to understand why this is happening. The model predicted the same movement in both cases when facing a wall (0.88 to 0.99 of the movement without a wall) in unseen layouts, ignoring interior walls entirely. But it recognised the outer walls where predicted movement dropped to 0.13 to 0.27 of the movement without a wall, because they were always in the same position across layouts.</p>
+<p>We compared predictions when an agent moved towards a wall with predictions when there was no wall, to understand why this is happening. The model predicted the same movement in both cases when facing a wall (0.85 to 0.99 of the movement without a wall) in unseen layouts, ignoring interior walls entirely. But it recognised the outer walls where predicted movement dropped to 0.13 to 0.27 of the movement without a wall, because they were always in the same position across layouts.</p>
 
 <div class="l-body"><img src="assets/img/2027-04-30-prediction-finds-maps/fig_wallratio.png" width="100%"></div>
 <div class="caption">Figure 6. Each move into a one-cell-thick interior wall is rendered twice, with and without the wall (196 wall spots per seed, unseen layouts). Blue: the predicted step with the wall divided by the step without it; 1 means the wall is ignored. Orange: the same ratio for moves into the outer wall, which is in the same place in every layout. SpecWM shrinks its step at the outer wall (0.13 to 0.27) but hardly at interior walls (0.85 to 0.99); temporal contrastive shrinks it partly at the outer wall (0.36 to 0.55); LeWM ignores both. Each dot is one seed.</div>
@@ -943,7 +943,7 @@ This suggests that identifying the right physical variables could help models di
       <td>11</td>
       <td>PushGrid</td>
       <td><strong>Do predictors read interior walls at all?</strong></td>
-      <td>No: a wall ahead keeps 0.88–0.99 of the predicted step. The outer wall is known only because it never moves. <em>(negative result)</em>
+      <td>No: a wall ahead keeps 0.85–0.99 of the predicted step. The outer wall is known only because it never moves. <em>(negative result)</em>
 </td>
       <td>V, R2</td>
     </tr>
@@ -1017,7 +1017,7 @@ This suggests that identifying the right physical variables could help models di
       <td>21</td>
       <td>KernelWorld-A100</td>
       <td><strong>Is the isotropic prior the price?</strong></td>
-      <td>With a label, error 0.059 without SIGReg vs 0.099 with it, growing with the weight. Without a label, only SIGReg learns.</td>
+      <td>With a label, error 0.059 without SIGReg, 0.099 at the default weight (0.09) and 0.133 at weight 1. Without a label, only SIGReg learns.</td>
       <td>R3</td>
     </tr>
     <tr>
