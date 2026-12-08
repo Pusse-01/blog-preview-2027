@@ -452,7 +452,7 @@
                 
               
                 <div>
-                  <a href="#9-discussion">9. Discussion</a>
+                  <a href="#9-conclusion">9. Conclusion</a>
                 </div>
                 
               
@@ -496,6 +496,7 @@ Figure 1. One walk on a layout that neither model saw in training. Left: the wor
 
 <p>A world model learns an internal representation of how the world works and then it can predict how the world changes when an action is taken <d-cite key="ha2018world,lecun2022path"></d-cite>. This can be done using pixel based models which predict the next image <d-cite key="hafner2023dreamerv3"></d-cite>. However, they spend most of their capacity on fine details such as texture and lighting, which is inefficient for understanding the world <d-cite key="lecun2022path,assran2023ijepa"></d-cite>. Since understanding the world does not need to focus on those fine-grained details, the Joint-Embedding Predictive Architectures (JEPAs) were introduced to predict in a learned latent space <d-cite key="lecun2022path,assran2023ijepa,bardes2024vjepa,assran2025vjepa2"></d-cite>. We focus here on JEPA family as the latent world models which are trained to predict their own next latent state without reconstructing the pixels or tokens.</p>
 
+<p>A world models is useful if it can learn the underlying mechanics which can be applied in any environment without being limited to the one which it was trained. So instead of learning the map, it should be able to learn the rule on how to act when agent meets a wall. Learning that rule helps to answer “what if” questions in planning and adapting. So the most important question is not just whether the world model can predict better, but whether it predicts well because it has learned the world.</p>
 <p>Predictive learning objective are recovering slow patterns which are easy to predict <d-cite key="wiskott2002sfa,sprekeler2011slowness"></d-cite>. Prior studies show that the optimal LeJEPA encoder selects the slowest eigenfunctions of the data’s transition operator <d-cite key="klindt2026lejepa"></d-cite> and learns latent maps of the environment <d-cite key="ren2026content"></d-cite>. V-JEPA like architectures succeed in detecting physically impossible events in videos <d-cite key="garrido2025intuitive"></d-cite>. However learning predictable representation does not ensure that they capture the underlying physical mechanism of the world <d-cite key="vafa2025found,kang2025videophysics,luo2026fliptest,liu2026kepler"></d-cite>.</p>
 
 <p>In this blog, we show that where does JEPA fails to learn how the world works, what requirements are needed to learn the world, and how a predictor that shares the symmetry can address this. We explore these questions through a simple grid world and a more complex GPU kernel optimisation task.</p>
@@ -829,7 +830,7 @@ Therefore the local symmetry built on the predictor is giving us a clear path to
 
 <div id="sec9"></div>
 
-<h2 id="9-discussion">9. Discussion</h2>
+<h2 id="9-conclusion">9. Conclusion</h2>
 
 <p>Predictive learning captures the world through the symmetries of its data dynamics. Adding more environments creates more separate transition patterns which can improve the spatial maps without revealing the shared physical law. The law’s symmetry must come from the model itself. This helps us to understand why more diverse layouts did not help, why the local predictor could learn the law from one layout, and why models tended to learn either a map or a law.</p>
 
